@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "OpinionesETL.Load (.NET)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/LoadInventory.Load/bin/Debug/net8.0/OpinionesETL.Load.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/LoadInventory.Load/bin/Debug/net8.0",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    }
+  ]
+}

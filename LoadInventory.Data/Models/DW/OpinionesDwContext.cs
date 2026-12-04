@@ -13,6 +13,8 @@ public class OpinionesDwContext : DbContext
     public DbSet<DimProducto> DimProducto { get; set; }
     public DbSet<DimFuente> DimFuente { get; set; }
     public DbSet<DimFecha> DimFecha { get; set; }
+
+    public DbSet<FactOpinion> FactOpiniones { get; set; }
     public DbSet<DimClasificacion> DimClasificacion { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -59,6 +61,14 @@ public class OpinionesDwContext : DbContext
             entity.HasKey(e => e.IdClasificacion);
             entity.Property(e => e.IdClasificacion).UseIdentityColumn();
             entity.Property(e => e.Nombre).IsRequired().HasMaxLength(50).IsUnicode(false);
+        });
+
+        modelBuilder.Entity<FactOpinion>(entity =>
+        {
+            entity.ToTable("Fact_Opiniones");
+            entity.HasKey(e => e.IdOpinion);
+            entity.Property(e => e.IdOpinion).UseIdentityColumn();
+            entity.Property(e => e.Comentario).IsRequired().HasMaxLength(100).IsUnicode(false);
         });
     }
 }

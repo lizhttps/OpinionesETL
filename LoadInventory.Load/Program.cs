@@ -35,6 +35,7 @@ var host = Host.CreateDefaultBuilder(args)
         services.AddDbContext<OpinionesDwContext>(options =>
             options.UseSqlServer(context.Configuration.GetConnectionString("DwConnection")));
         services.AddTransient<DwDimensionService>();
+        services.AddTransient<DwFactService>();
 
         // Logger propio desacoplado
         services.AddTransient(typeof(IAppLogger<>), typeof(AppLogger<>));
@@ -76,7 +77,7 @@ try
     await extractionService.RunExtractionAsync();
 
     // ------------------------------------------------------------------
-    // FASE 1: LIMPIEZA GLOBAL 
+    // FASE 1: LIMPIEZA GLOBAL
     // ------------------------------------------------------------------
     Console.WriteLine("\n[FASE 1] Limpiando tablas (orden inverso de dependencias)...");
 
@@ -122,6 +123,13 @@ try
     resultados.Add(await dwService.LoadDimFuenteAsync());
     resultados.Add(await dwService.LoadDimFechaAsync());
     resultados.Add(await dwService.LoadDimClasificacionAsync());
+
+    // ------------------------------------------------------------------
+    // FASE 4: CARGA DE FACTS DEL DATAWAREHOUSE
+    // ------------------------------------------------------------------
+    Console.WriteLine("\n[FASE 4] Cargando Fact_Opiniones en OpinionesClientes_DW...");
+    var dwFactService = provider.GetRequiredService<DwFactService>();
+    resultados.Add(await dwFactService.LoadFactOpinionesAsync());
 }
 catch (Exception ex)
 {
@@ -131,7 +139,7 @@ catch (Exception ex)
 }
 
 // ----------------------------------------------------------------------
-// RESUMEN FINAL DEL PROCESO ETL 
+// RESUMEN FINAL DEL PROCESO ETL
 // ----------------------------------------------------------------------
 Console.WriteLine("\n================================================================================");
 Console.WriteLine("                         RESUMEN DEL PROCESO ETL                                ");
